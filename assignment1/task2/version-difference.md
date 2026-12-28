@@ -72,12 +72,41 @@ Migrating an application from Python 2 to Python 3 may require updating its sour
 
 Tools such as `2to3` were developed to automate some of these migration changes. However, manual code review and testing may still be necessary to ensure correct behavior.
 
-#### Current Relevance of Python 3
+## Changes Made During Migration from Python 2 to Python 3
 
-Python 3 is now the standard version used for Python development. Its ecosystem includes frameworks such as Django and Flask for web development, NumPy and Pandas for data processing, and TensorFlow and PyTorch for machine learning.
+The original Python 2 program was migrated to Python 3 by modifying certain syntax elements and built-in functions. The overall program logic and functionality remained the same.
 
-Python 2 may still exist in older enterprise systems and legacy applications, but it is generally avoided in new projects because it no longer receives official maintenance or security updates.
+### 1. Input Handling
 
-Python 2 established the foundation for the widespread adoption of Python, but limitations in its language design and text handling led to the development of Python 3. Python 3 provides better Unicode support, improved memory efficiency, more consistent syntax, modern programming features, and continuous maintenance.
+- **Python 2:** Uses `raw_input()` to accept user input as a string.
+- **Python 3:** Uses `input()` for reading user input.
+- Since Python 3's `input()` always returns a string, `int()` is used to convert the age input into an integer.
 
-Therefore, Python 3 is the preferred choice for modern software development, and learning Python 3 is essential for working with current programming frameworks, libraries, and development technologies.
+### 2. Print Statement to Print Function
+
+- **Python 2:** Uses `print` as a statement without parentheses.
+  - Example: `print "Hello"`
+- **Python 3:** Uses `print()` as a built-in function.
+  - Example: `print("Hello")`
+
+This change provides a consistent function-based syntax.
+
+### 3. Division Behavior
+
+- **Python 2:** The `/` operator performs integer division when both operands are integers.
+- **Python 3:** The `/` operator performs true division and returns a floating-point result.
+
+This makes mathematical calculations more predictable.
+
+### 4. Dictionary Iteration
+
+- **Python 2:** Uses `iteritems()` to iterate through dictionary key-value pairs.
+- **Python 3:** Uses `items()` for the same purpose.
+
+The `iteritems()` method was removed in Python 3. The `items()` method provides an iterable view of dictionary entries.
+
+### 5. Overall Migration
+
+The migration involved updating input handling, print syntax, and dictionary iteration while preserving the original program's functionality. The student information dictionary, percentage calculation, and pass/fail conditions remained unchanged.
+
+Python 3 requires certain syntax and function changes to make Python 2 programs compatible. These modifications improve consistency, readability, and compatibility with modern Python libraries and features.
