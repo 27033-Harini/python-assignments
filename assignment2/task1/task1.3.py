@@ -2,8 +2,11 @@ def evaluate_conditions(a: bool, b: bool, c: bool) -> bool:
     return sum((a, b, c)) >= 2
 
 
-# Example execution
-print(evaluate_conditions(True, True, False))
-print(evaluate_conditions(True, False, False))
-print(evaluate_conditions(True, True, True))
-print(evaluate_conditions(False, False, False))
+# Obtain input from the user
+a = input("Enter first boolean value (True/False): ").strip().lower() == "true"
+b = input("Enter second boolean value (True/False): ").strip().lower() == "true"
+c = input("Enter third boolean value (True/False): ").strip().lower() == "true"
+
+result = evaluate_conditions(a, b, c)
+
+print("Result:", result)
