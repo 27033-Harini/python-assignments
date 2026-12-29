@@ -18,8 +18,21 @@ def filter_primes(numbers: List[int]) -> List[int]:
 
 
 # Obtain input from the user
-numbers = list(map(int, input("Enter numbers separated by spaces: ").split()))
+while True:
+    try:
+        user_input = input(
+            "Enter integers separated by spaces: "
+        ).strip()
 
-prime_numbers = filter_primes(numbers)
+        if not user_input:
+            raise ValueError("Input cannot be empty.")
 
-print("Prime numbers:", prime_numbers)
+        numbers = list(map(int, user_input.split()))
+
+        prime_numbers = filter_primes(numbers)
+
+        print("Prime numbers:", prime_numbers)
+        break
+
+    except ValueError as error:
+        print("Invalid input:", error)
